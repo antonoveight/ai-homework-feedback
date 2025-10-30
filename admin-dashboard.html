@@ -15,74 +15,157 @@
     </header>
 
     <main class="container">
-        <div class="dashboard-actions">
-            <button class="btn btn-primary" onclick="window.location.href='create-assignment.html'">
-                <span class="icon">+</span> Tạo Bài tập Mới
-            </button>
-        </div>
-
-        <div class="dashboard-grid">
-            <!-- Demo 1: CV -->
-            <div class="assignment-card">
-                <div class="card-badge">Demo 1</div>
-                <div class="card-content">
-                    <h3>Soạn thảo Sơ yếu lý lịch (CV-01)</h3>
-                    <div class="card-meta">
-                        <span class="meta-item">
-                            <i class="icon file-icon"></i>
-                            Loại file: .doc, .docx
-                        </span>
-                        <span class="meta-item">
-                            <i class="icon rubric-icon"></i>
-                            Số tiêu chí: 5
-                        </span>
-                    </div>
-                    <div class="card-status active">
-                        <span class="status-dot"></span>
-                        Đã huấn luyện AI
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn btn-outline" onclick="window.location.href='edit-assignment.html?id=cv01'">
-                            Chỉnh sửa
-                        </button>
-                        <button class="btn btn-outline" onclick="previewAssignment('cv01')">
-                            Xem trước
-                        </button>
-                    </div>
+        <!-- Thanh công cụ quản lý -->
+        <div class="admin-toolbar">
+            <div class="toolbar-group">
+                <button class="btn btn-primary" onclick="showCreateAssignmentModal()">
+                    <span class="icon">+</span> Tạo Bài tập Mới
+                </button>
+                <button class="btn btn-outline" onclick="showResourceManagerModal()">
+                    <span class="icon">📚</span> Quản lý Nguồn Tri thức
+                </button>
+            </div>
+            <div class="toolbar-group">
+                <div class="search-box">
+                    <input type="text" id="searchAssignments" placeholder="Tìm kiếm bài tập..." 
+                           oninput="filterAssignments(this.value)">
+                    <select id="filterType" onchange="filterAssignments()">
+                        <option value="all">Tất cả loại</option>
+                        <option value="document">Văn bản</option>
+                        <option value="image">Hình ảnh</option>
+                        <option value="spreadsheet">Bảng tính</option>
+                    </select>
                 </div>
             </div>
+        </div>
 
-            <!-- Demo 2: Logo -->
-            <div class="assignment-card">
-                <div class="card-badge">Demo 2</div>
-                <div class="card-content">
-                    <h3>Thiết kế Logo thương hiệu</h3>
-                    <div class="card-meta">
-                        <span class="meta-item">
-                            <i class="icon image-icon"></i>
-                            Loại file: .jpg, .png
-                        </span>
-                        <span class="meta-item">
-                            <i class="icon rubric-icon"></i>
-                            Số tiêu chí: 3
-                        </span>
+        <!-- Danh sách bài tập -->
+        <div class="dashboard-grid" id="assignmentsList">
+            <!-- Các bài tập sẽ được thêm vào đây bằng JavaScript -->
+        </div>
+
+        <!-- Modal tạo/chỉnh sửa bài tập -->
+        <div id="assignmentModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Tạo Bài tập Mới</h2>
+                    <button class="close-btn" onclick="closeModal('assignmentModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="assignmentForm">
+                        <div class="form-group">
+                            <label>Tên bài tập:</label>
+                            <input type="text" id="assignmentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Loại bài tập:</label>
+                            <select id="assignmentType" required onchange="updateFileTypes()">
+                                <option value="">-- Chọn loại --</option>
+                                <option value="document">Văn bản</option>
+                                <option value="image">Hình ảnh</option>
+                                <option value="spreadsheet">Bảng tính</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>File mẫu:</label>
+                            <div class="file-upload-area" id="sampleFileUpload">
+                                <input type="file" id="sampleFile" hidden>
+                                <button type="button" onclick="document.getElementById('sampleFile').click()">
+                                    Chọn file
+                                </button>
+                                <span id="sampleFileName"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tiêu chí đánh giá:</label>
+                            <div id="rubricsContainer">
+                                <div class="rubric-tabs">
+                                    <button type="button" class="tab active" onclick="switchRubricTab('content')">
+                                        Nội dung
+                                    </button>
+                                    <button type="button" class="tab" onclick="switchRubricTab('format')">
+                                        Định dạng
+                                    </button>
+                                    <button type="button" class="tab" onclick="switchRubricTab('technical')">
+                                        Kỹ thuật
+                                    </button>
+                                </div>
+                                <div id="rubricsList">
+                                    <!-- Rubrics items will be added here -->
+                                </div>
+                                <button type="button" class="btn btn-outline" onclick="addRubricItem()">
+                                    + Thêm tiêu chí
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('assignmentModal')">Hủy</button>
+                    <button class="btn btn-primary" onclick="saveAssignment()">Lưu & Huấn luyện AI</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal quản lý nguồn tri thức -->
+        <div id="resourceModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Quản lý Nguồn Tri thức</h2>
+                    <button class="close-btn" onclick="closeModal('resourceModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="resource-tabs">
+                        <button class="tab active" onclick="switchResourceTab('documents')">Tài liệu</button>
+                        <button class="tab" onclick="switchResourceTab('templates')">Mẫu chuẩn</button>
+                        <button class="tab" onclick="switchResourceTab('rubrics')">Tiêu chí</button>
                     </div>
-                    <div class="card-status active">
-                        <span class="status-dot"></span>
-                        Đã huấn luyện AI
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn btn-outline" onclick="window.location.href='edit-assignment.html?id=logo01'">
-                            Chỉnh sửa
-                        </button>
-                        <button class="btn btn-outline" onclick="previewAssignment('logo01')">
-                            Xem trước
-                        </button>
+                    <div class="resource-content">
+                        <div class="resource-toolbar">
+                            <button class="btn btn-outline" onclick="showAddResourceModal()">
+                                + Thêm mới
+                            </button>
+                            <div class="search-box">
+                                <input type="text" placeholder="Tìm kiếm...">
+                            </div>
+                        </div>
+                        <div class="resource-list" id="resourceList">
+                            <!-- Resources will be added here -->
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </main>
+
+    <!-- Template cho card bài tập -->
+    <template id="assignmentCardTemplate">
+        <div class="assignment-card" data-id="">
+            <div class="card-badge"></div>
+            <div class="card-content">
+                <h3></h3>
+                <div class="card-meta">
+                    <span class="meta-item file-type">
+                        <i class="icon"></i>
+                        <span></span>
+                    </span>
+                    <span class="meta-item rubric-count">
+                        <i class="icon rubric-icon"></i>
+                        <span></span>
+                    </span>
+                </div>
+                <div class="card-status">
+                    <span class="status-dot"></span>
+                    <span></span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-outline edit-btn">Chỉnh sửa</button>
+                    <button class="btn btn-outline preview-btn">Xem trước</button>
+                    <button class="btn btn-outline delete-btn">Xóa</button>
+                </div>
+            </div>
+        </div>
+    </template>
 
     <script src="js/main.js"></script>
     <script src="js/admin.js"></script>

@@ -15,67 +15,117 @@
 
     <main class="container">
         <div class="card">
-            <h2>Chọn Bài tập để Nộp</h2>
+            <h2>Nộp Bài Tập</h2>
             
             <!-- Chọn bài tập -->
             <div class="form-group">
-                <label for="assignment-select" class="form-label">Bài tập của bạn:</label>
-                <select id="assignment-select" class="form-control" onchange="updateUploadSection()">
+                <label for="assignment-select" class="form-label">Chọn bài tập:</label>
+                <select id="assignment-select" class="form-control" onchange="loadAssignmentDetails()">
                     <option value="">-- Chọn bài tập --</option>
-                    <option value="cv">Demo 1: Soạn thảo Sơ yếu lý lịch (CV-01)</option>
-                    <option value="logo">Demo 2: Thiết kế Logo thương hiệu</option>
+                    <!-- Danh sách bài tập sẽ được load động từ localStorage -->
                 </select>
             </div>
 
-            <!-- Mô tả bài tập -->
-            <div id="assignment-description" class="assignment-description" style="display: none;">
-                <div id="cv-description" class="description-content">
-                    <h3>Bài tập: Soạn thảo Sơ yếu lý lịch (CV-01)</h3>
-                    <p>Yêu cầu:</p>
-                    <ul>
-                        <li>Sử dụng mẫu CV-01 đã cung cấp</li>
-                        <li>Font chữ Times New Roman, cỡ 13</li>
-                        <li>Đầy đủ 4 phần: Thông tin cá nhân, Học vấn, Kinh nghiệm, Kỹ năng</li>
-                        <li>Định dạng đúng theo mẫu</li>
-                    </ul>
-                    <p>File cho phép: .doc, .docx</p>
+            <!-- Chi tiết bài tập -->
+            <div id="assignment-details" class="assignment-details" style="display: none;">
+                <div class="details-section">
+                    <h3>Thông tin bài tập</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Loại bài tập:</span>
+                            <span id="assignment-type"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Định dạng cho phép:</span>
+                            <span id="allowed-formats"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">File mẫu:</span>
+                            <a id="sample-file-link" href="#" class="download-link">
+                                <i class="icon download-icon"></i>
+                                <span>Tải xuống file mẫu</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div id="logo-description" class="description-content">
-                    <h3>Bài tập: Thiết kế Logo thương hiệu</h3>
-                    <p>Yêu cầu:</p>
-                    <ul>
-                        <li>Logo vuông, tỷ lệ 1:1</li>
-                        <li>Sử dụng màu chủ đạo: #FF0000</li>
-                        <li>Phải có text thương hiệu</li>
-                        <li>Độ phân giải tối thiểu 500x500px</li>
-                    </ul>
-                    <p>File cho phép: .jpg, .png</p>
+
+                <div class="details-section">
+                    <h3>Yêu cầu & Tiêu chí đánh giá</h3>
+                    <div class="rubrics-preview">
+                        <div class="rubric-category">
+                            <h4>Nội dung <span class="points">30 điểm</span></h4>
+                            <ul id="content-rubrics" class="rubrics-list">
+                                <!-- Filled by JavaScript -->
+                            </ul>
+                        </div>
+                        <div class="rubric-category">
+                            <h4>Định dạng <span class="points">40 điểm</span></h4>
+                            <ul id="format-rubrics" class="rubrics-list">
+                                <!-- Filled by JavaScript -->
+                            </ul>
+                        </div>
+                        <div class="rubric-category">
+                            <h4>Kỹ thuật <span class="points">30 điểm</span></h4>
+                            <ul id="technical-rubrics" class="rubrics-list">
+                                <!-- Filled by JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khu vực nộp bài -->
+                <div class="submit-section">
+                    <h3>Nộp bài làm của bạn</h3>
+                    <div class="upload-area" id="upload-area">
+                        <img src="assets/upload-icon.svg" alt="Upload" class="upload-icon">
+                        <p class="upload-title">Kéo và thả file bài làm vào đây</p>
+                        <p class="upload-subtitle">hoặc</p>
+                        <button class="btn btn-secondary" onclick="document.getElementById('submission-file').click()">
+                            Chọn file từ máy tính
+                        </button>
+                        <input type="file" id="submission-file" hidden>
+                        <div class="file-info" style="display: none;">
+                            <p class="file-name"></p>
+                            <p class="file-size"></p>
+                            <button class="btn btn-text" onclick="removeFile()">Xóa</button>
+                        </div>
+                    </div>
+
+                    <!-- Nút nộp bài -->
+                    <div class="submit-actions">
+                        <button id="submit-btn" class="btn btn-primary" disabled onclick="submitAssignment()">
+                            Nộp bài & Nhận góp ý từ AI
+                        </button>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Khu vực upload -->
-            <div class="upload-section" style="display: none;">
-                <div class="upload-area" id="upload-area">
-                    <img src="assets/upload-icon.svg" alt="Upload" class="upload-icon">
-                    <p class="upload-title">Kéo và thả file bài làm vào đây</p>
-                    <p class="upload-subtitle">hoặc</p>
-                    <button class="btn btn-secondary" onclick="document.getElementById('file-input').click()">
-                        Chọn file từ máy tính
-                    </button>
-                    <input type="file" id="file-input" class="file-input" hidden>
-                    <p class="file-name"></p>
-                    <p class="file-type-hint"></p>
-                </div>
-            </div>
-
-            <!-- Nút submit -->
-            <div class="form-actions" style="display: none;">
-                <button class="btn btn-primary submit-button" disabled>
-                    Nộp bài & Nhận Góp ý từ AI
-                </button>
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <h3>Đang tải...</h3>
+                <p id="loading-message">Vui lòng đợi trong giây lát</p>
             </div>
         </div>
     </main>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Lỗi</h2>
+                <button class="close-btn" onclick="closeModal('error-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="error-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('error-modal')">Đóng</button>
+            </div>
+        </div>
+    </div>
 
     <script src="js/main.js"></script>
     <script src="js/submit.js"></script>
