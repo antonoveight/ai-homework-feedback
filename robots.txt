@@ -1,0 +1,6 @@
+# Disallow all crawlers on demo site
+User-agent: *
+Disallow: /
+
+# Allow specific pages if needed later
+# Allow: /index.html

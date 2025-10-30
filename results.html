@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Quả Đánh Giá - Hệ thống Góp ý Bài tập AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/enhanced-styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Kết Quả Đánh Giá</h1>
+            <p class="header-subtitle">Phân tích chi tiết và góp ý từ AI</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Tổng quan -->
+        <div class="card results-overview">
+            <div class="score-display">
+                <div class="score-number">85</div>
+                <div class="score-label">/100 điểm</div>
+            </div>
+            <div class="overall-feedback">
+                <h2>Đánh giá chung</h2>
+                <p>Bạn đã hoàn thành tốt các yêu cầu chính. Có một số điểm nhỏ cần điều chỉnh để đạt kết quả tốt hơn.</p>
+            </div>
+        </div>
+
+        <!-- Tab điều hướng -->
+        <div class="results-tabs">
+            <button class="tab-btn active" onclick="switchResultTab('comparison')">So sánh trực quan</button>
+            <button class="tab-btn" onclick="switchResultTab('detailed')">Góp ý chi tiết</button>
+        </div>
+
+        <!-- So sánh trực quan -->
+        <div id="comparison-tab" class="tab-content active">
+            <div class="card">
+                <h2>So sánh với bài mẫu</h2>
+                
+                <!-- Container cho cả hai loại bài tập -->
+                <div id="document-comparison" class="comparison-type">
+                    <div class="comparison-view">
+                        <div class="sample-view">
+                            <h3>Bài mẫu</h3>
+                            <div class="document-content">
+                                <!-- Nội dung văn bản mẫu với highlighting -->
+                                <div class="text-content">
+                                    <pre id="sample-text">
+SƠ YẾU LÝ LỊCH
+
+1. Thông tin cá nhân
+Họ và tên: Nguyễn Văn A
+Ngày sinh: 01/01/1990
+Email: nguyenvana@email.com
+
+2. Học vấn
+• Đại học ABC (2008-2012)
+  Chuyên ngành: Công nghệ thông tin
+  Xếp loại: Giỏi
+
+3. Kinh nghiệm làm việc
+• Công ty XYZ (2012-2020)
+  Vị trí: Senior Developer
+  - Phát triển các ứng dụng web
+  - Quản lý nhóm 5 thành viên</pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="student-view">
+                            <h3>Bài làm của bạn</h3>
+                            <div class="document-content">
+                                <!-- Nội dung bài làm với highlighting -->
+                                <div class="text-content">
+                                    <pre id="student-text">
+SƠ YẾU LÝ LỊCH
+
+1. Thông tin cá nhân
+Họ và tên: Nguyễn Văn A
+Ngày sinh: 01/01/1990
+Email: nguyenvana@email.com
+
+2. Học vấn
+- Đại học ABC (2008-2012)
+  Chuyên ngành: Công nghệ thông tin
+  Xếp loại: Giỏi
+
+3. Kinh nghiệm làm việc
+- Công ty XYZ (2012-2020)
+  Vị trí: Senior Developer
+  + Phát triển các ứng dụng web
+  + Quản lý nhóm 5 thành viên</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="image-comparison" class="comparison-type" style="display: none;">
+                    <div class="comparison-view">
+                        <div class="sample-view">
+                            <h3>Logo mẫu</h3>
+                            <div class="image-container">
+                                <img src="assets/sample-logo.jpg" alt="Logo mẫu">
+                            </div>
+                        </div>
+                        <div class="student-view">
+                            <h3>Logo của bạn</h3>
+                            <div class="image-container">
+                                <img src="assets/student-logo.jpg" alt="Logo của bạn">
+                                <div class="annotation-layer">
+                                    <!-- Các annotation sẽ được thêm bằng JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Góp ý chi tiết -->
+        <div id="detailed-tab" class="tab-content">
+            <div class="card">
+                <h2>Phân tích chi tiết</h2>
+                
+                <div class="feedback-list">
+                    <!-- Điểm mạnh -->
+                    <div class="feedback-item feedback-success">
+                        <div class="feedback-icon">✅</div>
+                        <div class="feedback-content">
+                            <h3>Điểm mạnh</h3>
+                            <ul>
+                                <li>Cấu trúc tổng thể đúng, đầy đủ các mục yêu cầu</li>
+                                <li>Font chữ và cỡ chữ đúng quy định</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Cần cải thiện -->
+                    <div class="feedback-item feedback-warning">
+                        <div class="feedback-icon">⚠️</div>
+                        <div class="feedback-content">
+                            <h3>Cần cải thiện</h3>
+                            <ul>
+                                <li>Sử dụng dấu gạch đầu dòng chưa nhất quán
+                                    <div class="suggestion">
+                                        Gợi ý: Thay thế các dấu (-) bằng dấu (•) theo mẫu
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Lỗi cần sửa -->
+                    <div class="feedback-item feedback-danger">
+                        <div class="feedback-icon">❌</div>
+                        <div class="feedback-content">
+                            <h3>Lỗi cần sửa</h3>
+                            <ul>
+                                <li>Khoảng cách dòng trong phần Kinh nghiệm làm việc chưa đúng
+                                    <div class="reference">
+                                        Tham khảo: Trang 15, Giáo trình Soạn thảo văn bản
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nút điều hướng -->
+        <div class="navigation-buttons">
+            <button class="btn btn-primary" onclick="window.location.href='submit-assignment.html'">
+                Nộp bài lại
+            </button>
+            <button class="btn btn-secondary" onclick="window.location.href='assignments.html'">
+                Về trang bài tập
+            </button>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Chuyển đổi tab kết quả
+        function switchResultTab(tabName) {
+            // Cập nhật trạng thái nút
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Ẩn/hiện nội dung
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+
+        // Highlight những chỗ khác biệt trong văn bản
+        function highlightDifferences() {
+            // Implement diff highlighting logic here
+        }
+
+        // Thêm annotations cho hình ảnh
+        function addImageAnnotations() {
+            const annotationLayer = document.querySelector('.annotation-layer');
+            
+            // Ví dụ annotation
+            const annotations = [
+                {
+                    type: 'error',
+                    position: { left: '20%', top: '30%', width: '60%', height: '40%' },
+                    message: 'Tỷ lệ không đúng 1:1'
+                },
+                {
+                    type: 'warning',
+                    position: { left: '75%', top: '10%', width: '20%', height: '20%' },
+                    message: 'Màu sắc chưa đúng'
+                }
+            ];
+
+            annotations.forEach(anno => {
+                const element = document.createElement('div');
+                element.className = `annotation ${anno.type}`;
+                Object.assign(element.style, anno.position);
+                
+                const label = document.createElement('span');
+                label.className = 'annotation-label';
+                label.textContent = anno.message;
+                
+                element.appendChild(label);
+                annotationLayer.appendChild(element);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            highlightDifferences();
+            addImageAnnotations();
+        });
+    </script>
+</body>
+</html>

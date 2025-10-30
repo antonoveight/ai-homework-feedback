@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nộp Bài Tập - Hệ Thống Góp Ý Bài Tập AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Nộp Bài Tập</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2>Chọn Bài tập để Nộp</h2>
+            
+            <!-- Chọn bài tập -->
+            <div class="form-group">
+                <label for="assignment-select" class="form-label">Bài tập của bạn:</label>
+                <select id="assignment-select" class="form-control" onchange="updateUploadSection()">
+                    <option value="">-- Chọn bài tập --</option>
+                    <option value="cv">Demo 1: Soạn thảo Sơ yếu lý lịch (CV-01)</option>
+                    <option value="logo">Demo 2: Thiết kế Logo thương hiệu</option>
+                </select>
+            </div>
+
+            <!-- Mô tả bài tập -->
+            <div id="assignment-description" class="assignment-description" style="display: none;">
+                <div id="cv-description" class="description-content">
+                    <h3>Bài tập: Soạn thảo Sơ yếu lý lịch (CV-01)</h3>
+                    <p>Yêu cầu:</p>
+                    <ul>
+                        <li>Sử dụng mẫu CV-01 đã cung cấp</li>
+                        <li>Font chữ Times New Roman, cỡ 13</li>
+                        <li>Đầy đủ 4 phần: Thông tin cá nhân, Học vấn, Kinh nghiệm, Kỹ năng</li>
+                        <li>Định dạng đúng theo mẫu</li>
+                    </ul>
+                    <p>File cho phép: .doc, .docx</p>
+                </div>
+                <div id="logo-description" class="description-content">
+                    <h3>Bài tập: Thiết kế Logo thương hiệu</h3>
+                    <p>Yêu cầu:</p>
+                    <ul>
+                        <li>Logo vuông, tỷ lệ 1:1</li>
+                        <li>Sử dụng màu chủ đạo: #FF0000</li>
+                        <li>Phải có text thương hiệu</li>
+                        <li>Độ phân giải tối thiểu 500x500px</li>
+                    </ul>
+                    <p>File cho phép: .jpg, .png</p>
+                </div>
+            </div>
+
+            <!-- Khu vực upload -->
+            <div class="upload-section" style="display: none;">
+                <div class="upload-area" id="upload-area">
+                    <img src="assets/upload-icon.svg" alt="Upload" class="upload-icon">
+                    <p class="upload-title">Kéo và thả file bài làm vào đây</p>
+                    <p class="upload-subtitle">hoặc</p>
+                    <button class="btn btn-secondary" onclick="document.getElementById('file-input').click()">
+                        Chọn file từ máy tính
+                    </button>
+                    <input type="file" id="file-input" class="file-input" hidden>
+                    <p class="file-name"></p>
+                    <p class="file-type-hint"></p>
+                </div>
+            </div>
+
+            <!-- Nút submit -->
+            <div class="form-actions" style="display: none;">
+                <button class="btn btn-primary submit-button" disabled>
+                    Nộp bài & Nhận Góp ý từ AI
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/submit.js"></script>
+</body>
+</html>

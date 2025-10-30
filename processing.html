@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Đang Xử Lý - Hệ thống Góp ý Bài tập</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/enhanced-styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>AI Đang Xử Lý</h1>
+            <p class="header-subtitle">Vui lòng đợi trong giây lát...</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="processing-container card">
+            <!-- AI Processing Animation -->
+            <div class="processing-animation">
+                <img src="assets/ai-processing.gif" alt="AI Processing" class="processing-icon">
+                <h2>AI đang phân tích bài làm của bạn</h2>
+                <p>Quá trình này có thể mất 1-2 phút. Vui lòng không đóng trình duyệt.</p>
+            </div>
+
+            <!-- Processing Steps -->
+            <div class="step-list">
+                <!-- File Receipt -->
+                <div class="step-item complete" id="step1">
+                    <div class="step-icon">📁</div>
+                    <div class="step-content">
+                        <h3>Nhận File</h3>
+                        <p class="file-info">Đã nhận: <span id="filename">bai_lam.docx</span></p>
+                    </div>
+                    <div class="step-status">✓</div>
+                </div>
+
+                <!-- Data Extraction -->
+                <div class="step-item active" id="step2">
+                    <div class="step-icon">🔍</div>
+                    <div class="step-content">
+                        <h3>Trích xuất Dữ liệu</h3>
+                        <p class="step-detail">Đang phân tích nội dung và định dạng...</p>
+                    </div>
+                    <div class="step-status">⋯</div>
+                </div>
+
+                <!-- Comparison -->
+                <div class="step-item" id="step3">
+                    <div class="step-icon">⚖️</div>
+                    <div class="step-content">
+                        <h3>So sánh với Bài mẫu</h3>
+                        <p class="step-detail">Chuẩn bị đối chiếu...</p>
+                    </div>
+                    <div class="step-status"></div>
+                </div>
+
+                <!-- Rubric Analysis -->
+                <div class="step-item" id="step4">
+                    <div class="step-icon">📊</div>
+                    <div class="step-content">
+                        <h3>Phân tích Tiêu chí</h3>
+                        <p class="step-detail">Chuẩn bị áp dụng rubrics...</p>
+                    </div>
+                    <div class="step-status"></div>
+                </div>
+
+                <!-- Report Generation -->
+                <div class="step-item" id="step5">
+                    <div class="step-icon">📝</div>
+                    <div class="step-content">
+                        <h3>Tạo Báo cáo</h3>
+                        <p class="step-detail">Chuẩn bị tổng hợp kết quả...</p>
+                    </div>
+                    <div class="step-status"></div>
+                </div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="progress-bar">
+                <div class="progress" style="width: 20%"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Simulate processing steps
+        const steps = ['step1', 'step2', 'step3', 'step4', 'step5'];
+        let currentStep = 1;
+        const progressBar = document.querySelector('.progress');
+
+        function updateProgress() {
+            if (currentStep <= steps.length) {
+                // Update previous step
+                if (currentStep > 1) {
+                    const prevStep = document.getElementById(steps[currentStep - 2]);
+                    prevStep.classList.remove('active');
+                    prevStep.classList.add('complete');
+                }
+                
+                // Update current step
+                if (currentStep < steps.length) {
+                    const currentStepEl = document.getElementById(steps[currentStep]);
+                    currentStepEl.classList.add('active');
+                }
+                
+                // Update progress bar
+                progressBar.style.width = `${(currentStep * 100) / steps.length}%`;
+                
+                currentStep++;
+                
+                if (currentStep <= steps.length) {
+                    setTimeout(updateProgress, 2000);
+                } else {
+                    // Redirect to results page
+                    setTimeout(() => {
+                        window.location.href = 'results.html';
+                    }, 1000);
+                }
+            }
+        }
+
+        // Start the progress simulation after a short delay
+        setTimeout(updateProgress, 1000);
+    </script>
+</body>
+</html>

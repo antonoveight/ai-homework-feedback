@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Bài tập - Hệ thống Góp ý Bài tập AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Bảng Điều Khiển Admin</h1>
+            <p class="header-subtitle">Quản lý Nguồn Tri Thức cho AI</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="dashboard-actions">
+            <button class="btn btn-primary" onclick="window.location.href='create-assignment.html'">
+                <span class="icon">+</span> Tạo Bài tập Mới
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Demo 1: CV -->
+            <div class="assignment-card">
+                <div class="card-badge">Demo 1</div>
+                <div class="card-content">
+                    <h3>Soạn thảo Sơ yếu lý lịch (CV-01)</h3>
+                    <div class="card-meta">
+                        <span class="meta-item">
+                            <i class="icon file-icon"></i>
+                            Loại file: .doc, .docx
+                        </span>
+                        <span class="meta-item">
+                            <i class="icon rubric-icon"></i>
+                            Số tiêu chí: 5
+                        </span>
+                    </div>
+                    <div class="card-status active">
+                        <span class="status-dot"></span>
+                        Đã huấn luyện AI
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline" onclick="window.location.href='edit-assignment.html?id=cv01'">
+                            Chỉnh sửa
+                        </button>
+                        <button class="btn btn-outline" onclick="previewAssignment('cv01')">
+                            Xem trước
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo 2: Logo -->
+            <div class="assignment-card">
+                <div class="card-badge">Demo 2</div>
+                <div class="card-content">
+                    <h3>Thiết kế Logo thương hiệu</h3>
+                    <div class="card-meta">
+                        <span class="meta-item">
+                            <i class="icon image-icon"></i>
+                            Loại file: .jpg, .png
+                        </span>
+                        <span class="meta-item">
+                            <i class="icon rubric-icon"></i>
+                            Số tiêu chí: 3
+                        </span>
+                    </div>
+                    <div class="card-status active">
+                        <span class="status-dot"></span>
+                        Đã huấn luyện AI
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline" onclick="window.location.href='edit-assignment.html?id=logo01'">
+                            Chỉnh sửa
+                        </button>
+                        <button class="btn btn-outline" onclick="previewAssignment('logo01')">
+                            Xem trước
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

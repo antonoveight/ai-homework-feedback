@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Bài Tập Mới - Hệ thống Góp ý Bài tập AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Tạo Bài Tập Mới</h1>
+            <p class="header-subtitle">Thiết lập nguồn tri thức cho AI</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <form class="create-assignment-form">
+            <!-- Thông tin cơ bản -->
+            <div class="card section">
+                <h2 class="section-title">1. Thông tin cơ bản</h2>
+                <div class="form-group">
+                    <label class="form-label" for="assignment-name">Tên bài tập:</label>
+                    <input type="text" id="assignment-name" class="form-control" 
+                           placeholder="Ví dụ: Soạn thảo Sơ yếu lý lịch (CV-01)">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="assignment-type">Loại bài tập:</label>
+                    <select id="assignment-type" class="form-control" onchange="updateFileTypeHints()">
+                        <option value="">-- Chọn loại bài tập --</option>
+                        <option value="document">Văn bản (.doc, .docx)</option>
+                        <option value="image">Hình ảnh (.jpg, .png)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tải lên file mẫu -->
+            <div class="card section">
+                <h2 class="section-title">2. File Mẫu (Đáp án chuẩn)</h2>
+                <div class="upload-area" id="sample-upload">
+                    <img src="assets/upload-icon.svg" alt="Upload" class="upload-icon">
+                    <p class="upload-title">Kéo và thả file mẫu vào đây</p>
+                    <p class="upload-subtitle">hoặc</p>
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('sample-file').click()">
+                        Chọn file từ máy tính
+                    </button>
+                    <input type="file" id="sample-file" hidden>
+                    <p class="file-name"></p>
+                    <p id="file-type-hint" class="file-type-hint"></p>
+                </div>
+            </div>
+
+            <!-- Tiêu chí đánh giá -->
+            <div class="card section">
+                <h2 class="section-title">3. Tiêu chí Đánh giá (Rubrics)</h2>
+                <div class="rubrics-container">
+                    <div class="rubrics-tabs">
+                        <button type="button" class="tab-btn active" onclick="switchTab('content')">Nội dung</button>
+                        <button type="button" class="tab-btn" onclick="switchTab('format')">Định dạng</button>
+                        <button type="button" class="tab-btn" onclick="switchTab('technical')">Kỹ thuật</button>
+                    </div>
+                    
+                    <div id="content-tab" class="rubrics-tab-content active">
+                        <div class="rubric-items" id="content-rubrics">
+                            <div class="rubric-item">
+                                <input type="text" class="form-control" placeholder="Nhập tiêu chí nội dung...">
+                                <button type="button" class="btn btn-icon" onclick="removeRubricItem(this)">×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline" onclick="addRubricItem('content')">
+                            + Thêm tiêu chí nội dung
+                        </button>
+                    </div>
+
+                    <div id="format-tab" class="rubrics-tab-content">
+                        <div class="rubric-items" id="format-rubrics">
+                            <div class="rubric-item">
+                                <input type="text" class="form-control" placeholder="Nhập tiêu chí định dạng...">
+                                <button type="button" class="btn btn-icon" onclick="removeRubricItem(this)">×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline" onclick="addRubricItem('format')">
+                            + Thêm tiêu chí định dạng
+                        </button>
+                    </div>
+
+                    <div id="technical-tab" class="rubrics-tab-content">
+                        <div class="rubric-items" id="technical-rubrics">
+                            <div class="rubric-item">
+                                <input type="text" class="form-control" placeholder="Nhập tiêu chí kỹ thuật...">
+                                <button type="button" class="btn btn-icon" onclick="removeRubricItem(this)">×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline" onclick="addRubricItem('technical')">
+                            + Thêm tiêu chí kỹ thuật
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút điều khiển -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='admin-dashboard.html'">
+                    Hủy
+                </button>
+                <button type="button" class="btn btn-primary" onclick="saveAndTrain()">
+                    Lưu & Huấn luyện AI
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/create-assignment.js"></script>
+</body>
+</html>
