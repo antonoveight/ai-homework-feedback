@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Bài tập - Hệ thống Góp ý Bài tập AI</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/flows.css">
+    <link rel="stylesheet" href="css/admin-enhanced.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header class="header">
         <div class="container">
-            <h1>Bảng Điều Khiển Admin</h1>
+            <h1><i class="fas fa-tasks"></i> Bảng Điều Khiển Admin</h1>
             <p class="header-subtitle">Quản lý Nguồn Tri Thức cho AI</p>
         </div>
     </header>
@@ -19,21 +22,24 @@
         <div class="admin-toolbar">
             <div class="toolbar-group">
                 <button class="btn btn-primary" onclick="showCreateAssignmentModal()">
-                    <span class="icon">+</span> Tạo Bài tập Mới
+                    <i class="fas fa-plus"></i> Tạo Bài tập Mới
                 </button>
                 <button class="btn btn-outline" onclick="showResourceManagerModal()">
-                    <span class="icon">📚</span> Quản lý Nguồn Tri thức
+                    <i class="fas fa-book"></i> Quản lý Nguồn Tri thức
                 </button>
             </div>
             <div class="toolbar-group">
                 <div class="search-box">
-                    <input type="text" id="searchAssignments" placeholder="Tìm kiếm bài tập..." 
-                           oninput="filterAssignments(this.value)">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchAssignments" placeholder="Tìm kiếm bài tập..." 
+                               oninput="filterAssignments(this.value)">
+                    </div>
                     <select id="filterType" onchange="filterAssignments()">
                         <option value="all">Tất cả loại</option>
-                        <option value="document">Văn bản</option>
-                        <option value="image">Hình ảnh</option>
-                        <option value="spreadsheet">Bảng tính</option>
+                        <option value="document"><i class="fas fa-file-alt"></i> Văn bản</option>
+                        <option value="image"><i class="fas fa-image"></i> Hình ảnh</option>
+                        <option value="spreadsheet"><i class="fas fa-table"></i> Bảng tính</option>
                     </select>
                 </div>
             </div>
@@ -70,8 +76,8 @@
                             <label>File mẫu:</label>
                             <div class="file-upload-area" id="sampleFileUpload">
                                 <input type="file" id="sampleFile" hidden>
-                                <button type="button" onclick="document.getElementById('sampleFile').click()">
-                                    Chọn file
+                                <button type="button" class="btn btn-secondary" onclick="document.getElementById('sampleFile').click()">
+                                    <i class="fas fa-upload"></i> Chọn file
                                 </button>
                                 <span id="sampleFileName"></span>
                             </div>
@@ -81,13 +87,13 @@
                             <div id="rubricsContainer">
                                 <div class="rubric-tabs">
                                     <button type="button" class="tab active" onclick="switchRubricTab('content')">
-                                        Nội dung
+                                        <i class="fas fa-file-alt"></i> Nội dung
                                     </button>
                                     <button type="button" class="tab" onclick="switchRubricTab('format')">
-                                        Định dạng
+                                        <i class="fas fa-paint-brush"></i> Định dạng
                                     </button>
                                     <button type="button" class="tab" onclick="switchRubricTab('technical')">
-                                        Kỹ thuật
+                                        <i class="fas fa-cog"></i> Kỹ thuật
                                     </button>
                                 </div>
                                 <div id="rubricsList">
@@ -111,14 +117,20 @@
         <div id="resourceModal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Quản lý Nguồn Tri thức</h2>
+                    <h2><i class="fas fa-book"></i> Quản lý Nguồn Tri thức</h2>
                     <button class="close-btn" onclick="closeModal('resourceModal')">&times;</button>
                 </div>
                 <div class="modal-body">
                     <div class="resource-tabs">
-                        <button class="tab active" onclick="switchResourceTab('documents')">Tài liệu</button>
-                        <button class="tab" onclick="switchResourceTab('templates')">Mẫu chuẩn</button>
-                        <button class="tab" onclick="switchResourceTab('rubrics')">Tiêu chí</button>
+                        <button class="tab active" onclick="switchResourceTab('documents')">
+                            <i class="fas fa-file-alt"></i> Tài liệu
+                        </button>
+                        <button class="tab" onclick="switchResourceTab('templates')">
+                            <i class="fas fa-clone"></i> Mẫu chuẩn
+                        </button>
+                        <button class="tab" onclick="switchResourceTab('rubrics')">
+                            <i class="fas fa-list-check"></i> Tiêu chí
+                        </button>
                     </div>
                     <div class="resource-content">
                         <div class="resource-toolbar">
